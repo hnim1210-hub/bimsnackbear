@@ -50,7 +50,8 @@ src/data/thong-tin.yml             giới thiệu & liên hệ (+ ảnh chân du
 src/lib/content.ts                 đọc nội dung, kiểm tra ảnh
 src/lib/i18n.ts                    chữ cố định của giao diện (vi/en)
 src/components/Home.astro          trang chủ (giới thiệu, con đường tác phẩm, liên hệ)
-src/components/WorkPage.astro      trang chi tiết tác phẩm + xem ảnh lớn
+src/components/WorkPage.astro      trang tác phẩm kiểu Behance (ảnh xếp dọc vừa màn hình) + xem ảnh lớn
+src/scripts/work-modal.ts          popup tác phẩm trên trang chủ (tải nội dung từ trang tác phẩm)
 src/scripts/trail.ts               con đường, máy bay giấy, điểm đỏ, bộ lọc
 src/scripts/hover-slides.ts        rê chuột vào ảnh đại diện → tự chuyển qua các ảnh của tác phẩm
 src/styles/global.css              giao diện (màu son trầm #9E2B3F)

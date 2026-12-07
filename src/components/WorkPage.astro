@@ -1,4 +1,7 @@
 ---
+// Trang tác phẩm kiểu Behance: tên ở trên, ảnh xếp dọc (mỗi ảnh vừa một màn hình), thông tin bên dưới.
+// Khối <article class="project"> này cũng được popup trên trang chủ tải vào (src/scripts/work-modal.ts),
+// nên popup và trang riêng luôn giống nhau.
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { getProfile, getWorks, IMG_QUALITY, type Lang, type Work } from '../lib/content';
@@ -10,27 +13,41 @@ const u = t(lang);
 const p = getProfile();
 const works = getWorks();
 const next = works[(works.indexOf(w) + 1) % works.length];
-// Ảnh lớn cho khung xem ảnh: giữ kích thước và tỉ lệ gốc (WebP chất lượng cao)
+// Ảnh xem lớn: giữ kích thước và tỉ lệ gốc (WebP chất lượng cao)
 const full = await Promise.all(
   w.images.map((img) => getImage({ src: img, width: img.width, format: 'webp', quality: 92 })),
 );
-const shape = (k: number) => ['w', 'l', 'r'][k % 3];
+// Mỗi ảnh vừa một màn hình: rộng tối đa 1180px, cao tối đa = chiều cao màn hình trừ lề.
+// Báo trình duyệt bề rộng hiển thị thật (ảnh dọc hẹp hơn khung) để không tải thừa.
+const sizesFor = (img: { width: number; height: number }) =>
+  `min(1180px, 100vw, calc((100vh - 64px) * ${(img.width / img.height).toFixed(3)}))`;
 const title = `${w.title[lang]} · ${p.name.vi} · ${p.name.en}`;
 ---
 <Base lang={lang} title={title} description={w.description[lang] || undefined} altPath={workUrl(lang === 'vi' ? 'en' : 'vi', w.slug)} ogImage={full[0].src}>
-  <div class="wrap">
-    <div class="detail-bar">
-      <a class="btn ghost" href={`${home(lang)}#tac-pham`}>{u.back}</a>
-      <span class="label">{u.kind[w.kind]}{w.year ? ` · ${w.year}` : ''}</span>
+  <article class="project" data-slug={w.slug} aria-labelledby={`pj-${w.slug}`}>
+    <header class="pj-head">
+      <div>
+        <p class="label">{u.kind[w.kind]}{w.year ? ` · ${w.year}` : ''}</p>
+        <h1 id={`pj-${w.slug}`}>{w.title[lang]}</h1>
+        {w.medium[lang] && <p class="pj-medium">{w.medium[lang]}</p>}
+      </div>
+      <a class="btn ghost pj-back" href={`${home(lang)}#tac-pham`} data-close-project>{u.back}</a>
+    </header>
+
+    <div class="pj-stack">
+      {w.images.map((img, k) => (
+        <figure>
+          <button type="button" data-full={full[k].src} data-alt={`${w.title[lang]} ${k + 1}`} aria-label={u.enlarge(k + 1)}>
+            <Image src={img} alt={k === 0 ? w.title[lang] : `${w.title[lang]} ${k + 1}`} widths={[600, 1000, 1400, 1800, 2400]}
+              sizes={sizesFor(img)} quality={IMG_QUALITY} loading={k < 2 ? 'eager' : 'lazy'} />
+          </button>
+        </figure>
+      ))}
     </div>
 
-    <button type="button" class="d-hero" data-full={full[0].src} data-alt={w.title[lang]} aria-label={u.enlarge(1)}>
-      <Image src={w.cover} alt={w.title[lang]} widths={[700, 1200, 1800, 2400]} sizes="(max-width: 1240px) 100vw, 1208px" quality={IMG_QUALITY} loading="eager" style={`view-transition-name:vt-${w.slug}`} />
-    </button>
-
-    <div class="g12 detail-head">
-      <div class="t">
-        <h1>{w.title[lang]}</h1>
+    <section class="pj-info">
+      <div class="pj-text">
+        <h2>{w.title[lang]}</h2>
         {w.description[lang] && <p class="desc">{w.description[lang]}</p>}
       </div>
       <dl class="facts">
@@ -38,42 +55,31 @@ const title = `${w.title[lang]} · ${p.name.vi} · ${p.name.en}`;
         {w.kind === 'tranh-dat' && w.client && <div><dt>{u.fClient}</dt><dd>{w.client}</dd></div>}
         {w.year && <div><dt>{u.fYear}</dt><dd>{w.year}</dd></div>}
         {w.medium[lang] && <div><dt>{u.fMedium}</dt><dd>{w.medium[lang]}</dd></div>}
+        <div><dt>{u.fImages}</dt><dd>{w.images.length}</dd></div>
       </dl>
-    </div>
-
-    {w.images.length > 1 && (
-      <div class="g12 gallery">
-        {w.images.slice(1).map((img, k) => (
-          <figure class={shape(k)}>
-            <button type="button" data-full={full[k + 1].src} data-alt={`${w.title[lang]} ${k + 2}`} aria-label={u.enlarge(k + 2)}>
-              <Image src={img} alt={`${w.title[lang]} ${k + 2}`} widths={[500, 900, 1300, 1800, 2400]} quality={IMG_QUALITY} sizes={shape(k) === 'w' ? '(max-width: 1240px) 100vw, 1208px' : '(max-width: 760px) 100vw, 700px'} />
-            </button>
-            <figcaption>{k + 2} / {w.images.length}</figcaption>
-          </figure>
-        ))}
-      </div>
-    )}
+    </section>
 
     {works.length > 1 && (
-      <div class="next-proj">
+      <nav class="next-proj" aria-label={u.next}>
         <span class="label">{u.next}</span>
-        <a href={workUrl(lang, next.slug)}>{next.title[lang]} →</a>
-      </div>
+        <a href={workUrl(lang, next.slug)} data-next-project>{next.title[lang]} →</a>
+      </nav>
     )}
-  </div>
 
-  <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label={u.viewer}>
-    <div class="lb-top"><span>{w.title[lang]}</span><button class="btn ghost" type="button" data-close>{u.close}</button></div>
-    <div class="lb-stage"><img alt="" decoding="async" /></div>
-    <div class="lb-bot">
-      <button class="btn ghost" type="button" data-prev>{u.prev}</button>
-      <span data-counter style="font-variant-numeric:tabular-nums"></span>
-      <button class="btn ghost" type="button" data-next>{u.nextImg}</button>
+    <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label={u.viewer}>
+      <div class="lb-top"><span>{w.title[lang]}</span><button class="btn ghost" type="button" data-close>{u.close}</button></div>
+      <div class="lb-stage"><img alt="" decoding="async" /></div>
+      <div class="lb-bot">
+        <button class="btn ghost" type="button" data-prev>{u.prev}</button>
+        <span data-counter style="font-variant-numeric:tabular-nums"></span>
+        <button class="btn ghost" type="button" data-next>{u.nextImg}</button>
+      </div>
     </div>
-  </div>
+  </article>
 </Base>
 
 <script>
   import { initLightbox } from '../scripts/lightbox';
-  initLightbox();
+  const project = document.querySelector<HTMLElement>('.project');
+  if (project) initLightbox(project);
 </script>
