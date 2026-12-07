@@ -112,3 +112,86 @@ collections:
           - { name: dien_thoai, label: "Điện thoại", widget: string, required: false }
           - { name: mo_ta_seo_vi, label: "Mô tả ngắn khi chia sẻ link (Tiếng Việt)", widget: string, required: false, hint: "Hiện khi gửi link web qua Messenger, Zalo, Facebook." }
           - { name: mo_ta_seo_en, label: "Mô tả ngắn khi chia sẻ link (English)", widget: string, required: false }
+      - name: giao-dien
+        label: Chữ trên giao diện
+        file: src/data/giao-dien.yml
+        format: yaml
+        editor: { preview: false }
+        fields:
+          - name: menu
+            label: "Thanh menu"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: gioi_thieu_vi, label: "Mục Giới thiệu (Tiếng Việt)", widget: string, required: false }
+              - { name: gioi_thieu_en, label: "Mục Giới thiệu (English)", widget: string, required: false }
+              - { name: tac_pham_vi, label: "Mục Tác phẩm (Tiếng Việt)", widget: string, required: false }
+              - { name: tac_pham_en, label: "Mục Tác phẩm (English)", widget: string, required: false }
+              - { name: lien_he_vi, label: "Mục Liên hệ (Tiếng Việt)", widget: string, required: false }
+              - { name: lien_he_en, label: "Mục Liên hệ (English)", widget: string, required: false }
+          - name: tac_pham
+            label: "Phần Tác phẩm (trang chủ)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: tieu_de_vi, label: "Tiêu đề phần (Tiếng Việt)", widget: string, required: false }
+              - { name: tieu_de_en, label: "Tiêu đề phần (English)", widget: string, required: false }
+              - { name: loc_tat_ca_vi, label: "Nút lọc: tất cả (Tiếng Việt)", widget: string, required: false }
+              - { name: loc_tat_ca_en, label: "Nút lọc: tất cả (English)", widget: string, required: false }
+              - { name: loai_sang_tac_vi, label: "Tên loại: tranh sáng tác (Tiếng Việt)", widget: string, required: false, hint: "Dùng cho nút lọc, nhãn trên mỗi tranh và bảng thông tin." }
+              - { name: loai_sang_tac_en, label: "Tên loại: tranh sáng tác (English)", widget: string, required: false }
+              - { name: loai_tranh_dat_vi, label: "Tên loại: tranh đặt (Tiếng Việt)", widget: string, required: false }
+              - { name: loai_tranh_dat_en, label: "Tên loại: tranh đặt (English)", widget: string, required: false }
+              - { name: so_anh_vi, label: "Nhãn số ảnh trên ảnh đại diện (Tiếng Việt)", widget: string, required: false, hint: "Viết {n} ở chỗ cần hiện số ảnh, ví dụ: {n} ảnh" }
+              - { name: so_anh_en, label: "Nhãn số ảnh trên ảnh đại diện (English)", widget: string, required: false }
+              - { name: xem_anh_vi, label: "Nút xem tác phẩm (Tiếng Việt)", widget: string, required: false, hint: "Viết {n} ở chỗ cần hiện số ảnh, ví dụ: Xem {n} ảnh →" }
+              - { name: xem_anh_en, label: "Nút xem tác phẩm (English)", widget: string, required: false }
+              - { name: cuoi_con_duong_vi, label: "Chữ ở cuối con đường (Tiếng Việt)", widget: string, required: false }
+              - { name: cuoi_con_duong_en, label: "Chữ ở cuối con đường (English)", widget: string, required: false }
+              - { name: chua_co_vi, label: "Khi chưa có tác phẩm nào (Tiếng Việt)", widget: string, required: false }
+              - { name: chua_co_en, label: "Khi chưa có tác phẩm nào (English)", widget: string, required: false }
+          - name: trang_tac_pham
+            label: "Popup / trang tác phẩm"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: quay_lai_vi, label: "Nút quay lại (trang riêng) (Tiếng Việt)", widget: string, required: false }
+              - { name: quay_lai_en, label: "Nút quay lại (trang riêng) (English)", widget: string, required: false }
+              - { name: loai_tranh_vi, label: "Bảng thông tin: Loại tranh (Tiếng Việt)", widget: string, required: false }
+              - { name: loai_tranh_en, label: "Bảng thông tin: Loại tranh (English)", widget: string, required: false }
+              - { name: khach_dat_vi, label: "Bảng thông tin: Khách đặt (Tiếng Việt)", widget: string, required: false }
+              - { name: khach_dat_en, label: "Bảng thông tin: Khách đặt (English)", widget: string, required: false }
+              - { name: nam_vi, label: "Bảng thông tin: Năm (Tiếng Việt)", widget: string, required: false }
+              - { name: nam_en, label: "Bảng thông tin: Năm (English)", widget: string, required: false }
+              - { name: chat_lieu_vi, label: "Bảng thông tin: Chất liệu (Tiếng Việt)", widget: string, required: false }
+              - { name: chat_lieu_en, label: "Bảng thông tin: Chất liệu (English)", widget: string, required: false }
+              - { name: so_anh_vi, label: "Bảng thông tin: Số ảnh (Tiếng Việt)", widget: string, required: false }
+              - { name: so_anh_en, label: "Bảng thông tin: Số ảnh (English)", widget: string, required: false }
+              - { name: tac_pham_khac_vi, label: "Tiêu đề dải tác phẩm khác (Tiếng Việt)", widget: string, required: false }
+              - { name: tac_pham_khac_en, label: "Tiêu đề dải tác phẩm khác (English)", widget: string, required: false }
+          - name: lien_he
+            label: "Phần Liên hệ"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: tieu_de_vi, label: "Tiêu đề phần (Tiếng Việt)", widget: string, required: false }
+              - { name: tieu_de_en, label: "Tiêu đề phần (English)", widget: string, required: false }
+              - { name: nhan_phu_vi, label: "Chữ nhỏ bên phải tiêu đề (Tiếng Việt)", widget: string, required: false }
+              - { name: nhan_phu_en, label: "Chữ nhỏ bên phải tiêu đề (English)", widget: string, required: false }
+              - { name: nut_chep_email_vi, label: "Nút chép email (Tiếng Việt)", widget: string, required: false }
+              - { name: nut_chep_email_en, label: "Nút chép email (English)", widget: string, required: false }
+              - { name: da_chep_vi, label: "Thông báo sau khi chép (Tiếng Việt)", widget: string, required: false }
+              - { name: da_chep_en, label: "Thông báo sau khi chép (English)", widget: string, required: false }
+              - { name: nut_mo_vi, label: "Nút mở Instagram / Behance (Tiếng Việt)", widget: string, required: false }
+              - { name: nut_mo_en, label: "Nút mở Instagram / Behance (English)", widget: string, required: false }
+              - { name: dien_thoai_vi, label: "Nhãn số điện thoại (Tiếng Việt)", widget: string, required: false }
+              - { name: dien_thoai_en, label: "Nhãn số điện thoại (English)", widget: string, required: false }
+          - name: chan_trang
+            label: "Chân trang"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: ban_quyen_vi, label: "Dòng bản quyền (Tiếng Việt)", widget: string, required: false, hint: "Hiện sau © năm và nghệ danh." }
+              - { name: ban_quyen_en, label: "Dòng bản quyền (English)", widget: string, required: false }
+              - { name: loi_nhan_vi, label: "Lời nhắn bên phải (Tiếng Việt)", widget: string, required: false }
+              - { name: loi_nhan_en, label: "Lời nhắn bên phải (English)", widget: string, required: false }

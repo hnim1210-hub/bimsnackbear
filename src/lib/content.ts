@@ -60,6 +60,7 @@ const profileFile = import.meta.glob<string>('/src/data/thong-tin.yml', {
   import: 'default',
   eager: true,
 });
+const uiFile = import.meta.glob<string>('/src/data/giao-dien.yml', { query: '?raw', import: 'default', eager: true });
 const profileImages = import.meta.glob<ImageMetadata>(
   '/src/data/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG,WEBP,SVG}',
   { import: 'default', eager: true },
@@ -140,6 +141,12 @@ export function getProfile(): Profile {
     phone: str(d.dien_thoai) || undefined,
     seo: pair(d.mo_ta_seo_vi, d.mo_ta_seo_en),
   };
+}
+
+/** Chữ giao diện người dùng tự sửa (src/data/giao-dien.yml): { nhóm: { ô_vi, ô_en } }. Không có file thì rỗng. */
+export function getUiText(): Record<string, Record<string, unknown>> {
+  const raw = Object.values(uiFile)[0];
+  return raw ? ((parse(raw) ?? {}) as Record<string, Record<string, unknown>>) : {};
 }
 
 /** Số trong khoảng [min, max]; ô trống hoặc sai thì dùng giá trị mặc định. */

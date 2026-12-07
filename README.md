@@ -11,8 +11,9 @@ hai thứ tiếng Việt / Anh, xếp dọc theo một con đường đỏ son.
 1. Mở **/admin** trên máy tính hoặc điện thoại → đăng nhập bằng **tên + mật khẩu** tài khoản quản trị.
 2. **Tác phẩm**: thêm / sửa / xoá tranh; tải ảnh đại diện và nhiều ảnh chi tiết (giữ nguyên file gốc, tối đa 30MB/ảnh; web tự tạo bản nhẹ để hiển thị, không cắt ảnh).
 3. **Sắp thứ tự**: trong danh sách Tác phẩm, bấm nút sắp xếp (Reorder) rồi kéo-thả.
-4. **Giới thiệu & Liên hệ**: nghệ danh, **logo (ấn triện)**, ảnh chân dung + **vị trí cắt / phóng to** trong khung 3:4, chữ trên con dấu, câu tuyên ngôn, giới thiệu, ảnh chân dung, email, mạng xã hội.
-5. Bấm **Lưu (Save)** → khoảng 1–2 phút sau web tự cập nhật.
+4. **Giới thiệu & Liên hệ → Chữ trên giao diện**: tên menu, tiêu đề các phần, nhãn bộ lọc và loại tranh, nút bấm, bảng thông tin tác phẩm, chân trang (Việt + Anh; ô trống dùng chữ mặc định; `{n}` = số ảnh).
+5. **Giới thiệu & Liên hệ**: nghệ danh, **logo (ấn triện)**, ảnh chân dung + **vị trí cắt / phóng to** trong khung 3:4, chữ trên con dấu, câu tuyên ngôn, giới thiệu, ảnh chân dung, email, mạng xã hội.
+6. Bấm **Lưu (Save)** → khoảng 1–2 phút sau web tự cập nhật.
 
 Khi sửa, khung **Xem trước** bên phải hiện nội dung đúng kiểu trình bày trên web (thẻ trên con đường, trang chi tiết,
 bản tiếng Anh; đầu trang và phần Liên hệ). Nút **Xem trên web** mở trang thật của tranh đang sửa.
@@ -48,7 +49,8 @@ src/components/SealMark.astro      logo/con dấu trên thanh menu và ảnh ch�
 src/content/tac-pham/<slug>/       mỗi tác phẩm 1 thư mục: index.yml + ảnh
 src/data/thong-tin.yml             giới thiệu & liên hệ (+ ảnh chân dung cùng thư mục)
 src/lib/content.ts                 đọc nội dung, kiểm tra ảnh
-src/lib/i18n.ts                    chữ cố định của giao diện (vi/en)
+src/lib/i18n.ts                    chữ giao diện mặc định (vi/en), ghép với chữ người dùng sửa
+src/lib/ui-fields.ts               danh sách chữ giao diện sửa được ↔ ô trong src/data/giao-dien.yml
 src/components/Home.astro          trang chủ (giới thiệu, con đường tác phẩm, liên hệ)
 src/components/WorkPage.astro      trang tác phẩm kiểu Behance (ảnh xếp dọc vừa màn hình) + xem ảnh lớn
 src/scripts/work-modal.ts          popup tác phẩm trên trang chủ (tải nội dung từ trang tác phẩm)

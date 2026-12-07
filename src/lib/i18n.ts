@@ -1,5 +1,7 @@
-// Chữ cố định của giao diện (không phải nội dung do người dùng nhập trong CMS).
-import type { Lang } from './content';
+// Chữ của giao diện. Mặc định ở đây; các chữ trong UI_FIELDS người dùng sửa được trong trang quản trị
+// (Giới thiệu & Liên hệ → Chữ trên giao diện, file src/data/giao-dien.yml). Ô trống thì dùng mặc định.
+import { getUiText, type Lang } from './content';
+import { UI_FIELDS } from './ui-fields';
 
 export const UI = {
   vi: {
@@ -26,7 +28,26 @@ export const UI = {
   },
 } as const;
 
-export const t = (lang: Lang) => UI[lang];
+type Texts = { -readonly [K in keyof (typeof UI)['vi']]: (typeof UI)['vi'][K] extends (...a: any[]) => any ? (typeof UI)['vi'][K] : string } & {
+  kind: { 'sang-tac': string; 'tranh-dat': string };
+};
+const cache: Partial<Record<Lang, Texts>> = {};
+
+/** Chữ giao diện của một ngôn ngữ: mặc định + những ô người dùng đã sửa. "{n}" trong chữ được thay bằng số. */
+export function t(lang: Lang): Texts {
+  if (cache[lang]) return cache[lang]!;
+  const out = { ...UI[lang], kind: { ...UI[lang].kind } } as unknown as Record<string, any>;
+  const custom = getUiText();
+  for (const [group, key, uiKey] of UI_FIELDS) {
+    const v = custom[group]?.[`${key}_${lang}`];
+    if (typeof v !== 'string' || !v.trim()) continue;
+    const text = v.trim();
+    if (uiKey.startsWith('kind.')) out.kind[uiKey.slice(5)] = text;
+    else if (typeof out[uiKey] === 'function') out[uiKey] = (n: number) => text.replace(/\{n\}/g, String(n));
+    else out[uiKey] = text;
+  }
+  return (cache[lang] = out as Texts);
+}
 
 /** Đường dẫn theo ngôn ngữ: tiếng Việt ở gốc, tiếng Anh dưới /en. */
 export const home = (lang: Lang) => (lang === 'vi' ? '/' : '/en/');
