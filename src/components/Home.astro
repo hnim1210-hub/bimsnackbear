@@ -115,8 +115,10 @@ const title = `${p.name.vi} · ${p.name.en}`;
 
   <!-- Popup xem tác phẩm kiểu Behance (src/scripts/work-modal.ts) -->
   <div class="wm" id="work-modal" hidden role="dialog" aria-modal="true" aria-label={u.works}>
-    <button class="wm-close" type="button" aria-label={u.closeProject}>✕</button>
-    <div class="wm-panel"><div class="wm-body"></div><div class="wm-loading" aria-hidden="true"></div></div>
+    <div class="wm-panel">
+      <button class="wm-close" type="button" aria-label={u.closeProject}>✕</button>
+      <div class="wm-body"></div><div class="wm-loading" aria-hidden="true"></div>
+    </div>
   </div>
 </Base>
 
