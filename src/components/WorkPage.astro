@@ -12,7 +12,11 @@ const { lang, work: w } = Astro.props;
 const u = t(lang);
 const p = getProfile();
 const works = getWorks();
-const next = works[(works.indexOf(w) + 1) % works.length];
+// Tác phẩm khác (dải trượt cuối trang): bắt đầu từ tác phẩm kế tiếp theo thứ tự trên con đường
+const at = works.indexOf(w);
+const others = [...works.slice(at + 1), ...works.slice(0, at)];
+// Ảnh nhỏ trong dải trượt cao 220px (điện thoại 160px), rộng theo tỉ lệ gốc
+const thumbW = (img: { width: number; height: number }) => Math.round((220 * img.width) / img.height);
 // Ảnh xem lớn: giữ kích thước và tỉ lệ gốc (WebP chất lượng cao)
 const full = await Promise.all(
   w.images.map((img) => getImage({ src: img, width: img.width, format: 'webp', quality: 92 })),
@@ -34,20 +38,8 @@ const title = `${w.title[lang]} · ${p.name.vi} · ${p.name.en}`;
       <a class="btn ghost pj-back" href={`${home(lang)}#tac-pham`} data-close-project>{u.back}</a>
     </header>
 
-    <div class="pj-stack">
-      {w.images.map((img, k) => (
-        <figure>
-          <button type="button" data-full={full[k].src} data-alt={`${w.title[lang]} ${k + 1}`} aria-label={u.enlarge(k + 1)}>
-            <Image src={img} alt={k === 0 ? w.title[lang] : `${w.title[lang]} ${k + 1}`} widths={[600, 1000, 1400, 1800, 2400]}
-              sizes={sizesFor(img)} quality={IMG_QUALITY} loading={k < 2 ? 'eager' : 'lazy'} />
-          </button>
-        </figure>
-      ))}
-    </div>
-
     <section class="pj-info">
       <div class="pj-text">
-        <h2>{w.title[lang]}</h2>
         {w.description[lang] && <p class="desc">{w.description[lang]}</p>}
       </div>
       <dl class="facts">
@@ -59,11 +51,39 @@ const title = `${w.title[lang]} · ${p.name.vi} · ${p.name.en}`;
       </dl>
     </section>
 
-    {works.length > 1 && (
-      <nav class="next-proj" aria-label={u.next}>
-        <span class="label">{u.next}</span>
-        <a href={workUrl(lang, next.slug)} data-next-project>{next.title[lang]} →</a>
-      </nav>
+    <div class="pj-stack">
+      {w.images.map((img, k) => (
+        <figure>
+          <button type="button" data-full={full[k].src} data-alt={`${w.title[lang]} ${k + 1}`} aria-label={u.enlarge(k + 1)}>
+            <Image src={img} alt={k === 0 ? w.title[lang] : `${w.title[lang]} ${k + 1}`} widths={[600, 1000, 1400, 1800, 2400]}
+              sizes={sizesFor(img)} quality={IMG_QUALITY} loading={k < 2 ? 'eager' : 'lazy'} />
+          </button>
+        </figure>
+      ))}
+    </div>
+
+
+    {others.length > 0 && (
+      <section class="pj-more" aria-labelledby={`more-${w.slug}`}>
+        <div class="pj-more-head">
+          <h2 id={`more-${w.slug}`}>{u.moreWorks}</h2>
+          <div class="pj-arrows">
+            <button class="btn ghost" type="button" data-rail-prev aria-label={u.prev}>‹</button>
+            <button class="btn ghost" type="button" data-rail-next aria-label={u.nextImg}>›</button>
+          </div>
+        </div>
+        <ul class="pj-rail">
+          {others.map((o) => (
+            <li>
+              <a href={workUrl(lang, o.slug)} data-other-project>
+                <Image src={o.cover} alt="" widths={[thumbW(o.cover), thumbW(o.cover) * 2]} sizes={`${thumbW(o.cover)}px`} quality={IMG_QUALITY} loading="lazy" />
+                <span class="label">{u.kind[o.kind]}</span>
+                <span class="pj-rail-title">{o.title[lang]}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     )}
 
     <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label={u.viewer}>
@@ -80,6 +100,7 @@ const title = `${w.title[lang]} · ${p.name.vi} · ${p.name.en}`;
 
 <script>
   import { initLightbox } from '../scripts/lightbox';
+  import { initRail } from '../scripts/rail';
   const project = document.querySelector<HTMLElement>('.project');
-  if (project) initLightbox(project);
+  if (project) { initLightbox(project); initRail(project); }
 </script>

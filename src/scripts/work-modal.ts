@@ -4,6 +4,7 @@
 // Đóng: nút ✕, phím Esc, bấm ra nền tối, hoặc nút Quay lại của trình duyệt.
 // Lỗi mạng hay trình duyệt cũ → mở trang tác phẩm như bình thường.
 import { initLightbox } from './lightbox';
+import { initRail } from './rail';
 
 export function initWorkModal() {
   const modal = document.getElementById('work-modal');
@@ -40,13 +41,15 @@ export function initWorkModal() {
     document.title = doc.title;
     const article = body!.querySelector<HTMLElement>('.project')!;
     initLightbox(article, session.signal);
-    // Trong popup: nút "Tất cả tác phẩm" = đóng; "Tác phẩm tiếp theo" = mở ngay trong popup
+    initRail(article, session.signal);
+    // Trong popup: nút "Tất cả tác phẩm" = đóng; bấm tác phẩm trong dải "Tác phẩm khác" = mở ngay trong popup
     article.querySelector('[data-close-project]')?.addEventListener('click', (e) => { e.preventDefault(); close(); }, { signal: session.signal });
-    article.querySelector<HTMLAnchorElement>('[data-next-project]')?.addEventListener('click', (e) => {
+    article.querySelectorAll<HTMLAnchorElement>('[data-other-project]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      const next = (e.currentTarget as HTMLAnchorElement).href;
+      const next = a.href;
       load(next).then(() => history.replaceState({ workModal: true }, '', next)).catch(() => (location.href = next));
-    }, { signal: session.signal });
+    }, { signal: session!.signal }));
   }
 
   async function open(url: string, trigger: HTMLElement) {

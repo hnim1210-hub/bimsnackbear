@@ -7,7 +7,7 @@
 - Trang quản trị Sveltia CMS tại `/admin`, kéo-thả thứ tự, tải nhiều ảnh, tự nén WebP.
 - Ô **Logo (ấn triện)** trong Giới thiệu & Liên hệ thay mọi vị trí logo (menu, chân dung, favicon, icon điện thoại, trang quản trị); trống thì dùng con dấu chữ.
 - Ô **Dòng chữ dọc ở lề trái** (vi/en, mặc định "Mộc · Mực · Son"); xoá trắng để ẩn.
-- Bấm tác phẩm trên trang chủ → **popup kiểu Behance** (`src/scripts/work-modal.ts`): ảnh xếp dọc, mỗi ảnh vừa một màn hình, tỉ lệ gốc; đường dẫn đổi theo tác phẩm; đóng bằng ✕/Esc/nền/Quay lại. Popup tải khối `.project` của trang `/tac-pham/<slug>/` (một nguồn nội dung).
+- Bấm tác phẩm trên trang chủ → **popup kiểu Behance** (`src/scripts/work-modal.ts`): tên + thông tin tranh ở đầu, ảnh xếp dọc (mỗi ảnh vừa một màn hình, tỉ lệ gốc), cuối là dải **Tác phẩm khác** trượt ngang (vuốt / kéo chuột / nút ‹ ›, `src/scripts/rail.ts`); đường dẫn đổi theo tác phẩm; đóng bằng ✕/Esc/nền/Quay lại. Popup tải khối `.project` của trang `/tac-pham/<slug>/` (một nguồn nội dung).
 - Rê chuột vào ảnh đại diện trên con đường: sau ~1 giây tự chuyển lần lượt qua ảnh chi tiết (lặp), bỏ chuột về ảnh đại diện; chỉ trên máy có chuột (`src/scripts/hover-slides.ts`).
 - Trang quản trị có logo, biểu tượng mục, nút Xem trên web, khung xem trước giống web (`public/admin/preview.*`).
 - Đăng nhập qua **Sveltia CMS Additions** (Worker `bim-admin.hnim1210.workers.dev`): tài khoản riêng tên + mật khẩu.
